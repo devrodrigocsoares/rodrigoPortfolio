@@ -77,7 +77,7 @@ export function About() {
             <p className="mt-5 text-sm leading-relaxed text-white/75 sm:text-base">
               Sou engenheiro de software com foco em IA e machine learning, atuando
               profissionalmente desde 2023 na Compasso UOL. Trabalho no desenvolvimento
-              de sistemas inteligentes, APIs escaláveis e interfaces modernas — do design
+              de sistemas inteligentes, APIs escaláveis e interfaces modernas, do design
               ao deploy. Tenho formação em Sistemas de Informação pelo IFCE e acredito
               que tecnologia só tem valor quando resolve problemas reais.
             </p>

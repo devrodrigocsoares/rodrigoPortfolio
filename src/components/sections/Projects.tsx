@@ -1,51 +1,36 @@
 import { motion } from 'framer-motion'
 import { MessageSquare } from 'lucide-react'
-import { useGithubProjects } from '@/hooks/useGithubProjects'
+import { projects } from '@/data/projects'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { ProjectCard } from '@/components/ui/ProjectCard'
-import { ProjectSkeleton } from '@/components/ui/ProjectSkeleton'
-import { ProjectsError } from '@/components/ui/ProjectsError'
 import { Button } from '@/components/ui/Button'
 import { revealUp } from '@/lib/motion'
 
 export function Projects() {
-  const { data: projects, isLoading, error, retry } = useGithubProjects()
-
   return (
     <section id="projects" className="bg-navy py-24 text-white sm:py-32 lg:py-40">
       <div className="container-page">
         <SectionTitle
           tone="dark"
           title="Projetos em Destaque"
-          description="Explore alguns dos meus trabalhos recentes construídos com tecnologias modernas, boas práticas e atenção aos detalhes."
+          description="Alguns dos projetos que desenvolvi com atenção aos detalhes, boas práticas e tecnologias modernas."
         />
 
-        {/* Projects Grid */}
         <div className="mt-16 grid gap-6 sm:gap-8 sm:grid-cols-2 lg:grid-cols-3 xl:gap-10">
-          {isLoading && <ProjectSkeleton />}
-
-          {error && !isLoading && <ProjectsError error={error} onRetry={retry} />}
-
-          {!isLoading &&
-            !error &&
-            projects.map((project, index) => (
-              <motion.div
-                key={project.id}
-                // Stagger só dentro da fileira (lg:grid-cols-3). Um delay baseado no
-                // índice da lista inteira faz cards mais abaixo esperarem depois de já
-                // estarem visíveis.
-                custom={(index % 3) * 0.06}
-                variants={revealUp}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: '-100px' }}
-              >
-                <ProjectCard project={project} />
-              </motion.div>
-            ))}
+          {projects.map((project, index) => (
+            <motion.div
+              key={project.id}
+              custom={(index % 3) * 0.06}
+              variants={revealUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: '-100px' }}
+            >
+              <ProjectCard project={project} />
+            </motion.div>
+          ))}
         </div>
 
-        {/* Call to Action */}
         <motion.div
           variants={revealUp}
           initial="hidden"

@@ -4,11 +4,19 @@ import { Menu, X } from 'lucide-react'
 import { navLinks } from '@/data/nav'
 import { EASE_OUT } from '@/lib/motion'
 import { ThemeToggle } from '@/components/ui/ThemeToggle'
+import { useTheme } from '@/hooks/useTheme'
+import simboloCorUrl from '@/assets/logos/simbolo-cor.svg'
+import simboloClaroUrl from '@/assets/logos/simbolo-mono-claro.svg'
+import horizontalEscuroUrl from '@/assets/logos/horizontal-mono-escuro.svg'
+import horizontalClaroUrl from '@/assets/logos/horizontal-mono-claro.svg'
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const [activeSection, setActiveSection] = useState<string>('#top')
+  const { theme } = useTheme()
+  const simboloUrl = theme === 'dark' ? simboloClaroUrl : simboloCorUrl
+  const horizontalUrl = theme === 'dark' ? horizontalClaroUrl : horizontalEscuroUrl
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 8)
@@ -73,31 +81,25 @@ export function Header() {
           whileTap={{ scale: 0.97 }}
           transition={{ duration: 0.15 }}
         >
-          {/* Mobile / touch: static mark, no crossfade, no reserved width */}
-          <span aria-hidden="true" className="md:hidden">
-            {'{R}'}
-          </span>
+          {/* Mobile: só o símbolo */}
+          <img src={simboloUrl} alt="Rodrigo Soares" aria-hidden="true" className="md:hidden h-8" />
 
-          {/* Desktop: fixed-size wrapper (sized by the invisible longest
-              string) so the crossfade never changes the element's box and
-              never shifts the nav items around it. */}
+          {/* Desktop: crossfade entre símbolo e logo horizontal */}
           <span className="relative hidden md:inline-flex md:items-center">
-            <span aria-hidden="true" className="invisible whitespace-nowrap">
-              rodrigosoares.dev
+            <img src={horizontalUrl} alt="" aria-hidden="true" className="invisible h-6" />
+
+            <span
+              aria-hidden="true"
+              className="absolute inset-0 flex items-center opacity-100 transition-all duration-300 ease-out group-hover:-translate-y-1 group-hover:opacity-0 group-focus-visible:-translate-y-1 group-focus-visible:opacity-0"
+            >
+              <img src={simboloUrl} alt="" className="h-7" />
             </span>
 
             <span
               aria-hidden="true"
-              className="absolute inset-0 flex items-center whitespace-nowrap opacity-100 transition-all duration-300 ease-out group-hover:-translate-y-1 group-hover:opacity-0 group-focus-visible:-translate-y-1 group-focus-visible:opacity-0"
+              className="absolute inset-0 flex translate-y-1 items-center opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
             >
-              {'{R}'}
-            </span>
-
-            <span
-              aria-hidden="true"
-              className="absolute inset-0 flex translate-y-1 items-center whitespace-nowrap opacity-0 transition-all duration-300 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
-            >
-              rodrigosoares.dev
+              <img src={horizontalUrl} alt="" className="h-6" />
             </span>
           </span>
         </motion.a>

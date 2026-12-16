@@ -1,6 +1,7 @@
-import {  Github, Linkedin, Mail, Instagram } from 'lucide-react'
+import { Github, Linkedin, Mail, Instagram } from 'lucide-react'
 import { socials } from '@/data/socials'
 import { SocialLink } from '@/types'
+import simboloNegativoUrl from '@/assets/logos/simbolo-negativo.svg'
 
 const iconMap: Record<SocialLink['icon'], typeof Linkedin> = {
   
@@ -14,7 +15,7 @@ export function Footer() {
   return (
     <footer className="bg-navy text-white">
       <div className="container-page flex flex-col items-center gap-6 py-16 text-center">
-        <span className="font-display text-2xl font-extrabold">{'{R}'}</span>
+        <img src={simboloNegativoUrl} alt="Rodrigo Soares" className="h-10" />
 
         <p className="max-w-sm text-sm leading-relaxed text-white/60">
           Vivendo, aprendendo e evoluindo um dia de cada vez.

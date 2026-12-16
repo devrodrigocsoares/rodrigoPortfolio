@@ -41,7 +41,7 @@ export interface Project {
 }
 
 export interface SkillGroup {
-  category: 'Frontend' | 'Backend' | 'Database' | 'DevOps/Cloud'
+  category: 'Frontend' | 'Backend' | 'Database' | 'DevOps/Cloud' | 'IA & ML'
   items: string[]
 }
 

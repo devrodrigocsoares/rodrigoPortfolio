@@ -3,23 +3,23 @@ import { Service } from '@/types'
 export const services: Service[] = [
   {
     id: 'frontend',
-    title: 'Sites & Aplicativos Web',
-    description: 'Landing pages, sistemas web e aplicativos modernos que convertem e encantam.',
-    items: ['Landing pages e sites institucionais', 'Aplicativos web completos', 'React & Next.js', 'Performance e acessibilidade'],
+    title: 'Sites & Aplicativos',
+    description: 'Do site da sua empresa ao aplicativo que seu cliente vai usar todo dia — bonito, rápido e fácil de usar.',
+    items: ['Site institucional ou landing page', 'Aplicativo web para o seu negócio', 'Loja virtual ou sistema de agendamento', 'Design moderno e adaptado para celular'],
     icon: 'layers',
   },
   {
     id: 'ai-ml',
-    title: 'Sistemas com IA & ML',
-    description: 'Automatize decisões e adicione inteligência real ao seu produto.',
-    items: ['Modelos de machine learning', 'NLP e processamento de texto', 'Integração com AWS AI', 'Chatbots e assistentes'],
+    title: 'Inteligência Artificial',
+    description: 'Automatize tarefas repetitivas e deixe a tecnologia trabalhar enquanto você foca no que importa.',
+    items: ['Chatbot que responde clientes automaticamente', 'Análise automática de dados', 'Recomendações personalizadas para usuários', 'Automação de processos manuais'],
     icon: 'brain',
   },
   {
     id: 'backend',
-    title: 'Backend & APIs',
-    description: 'Sistemas robustos, escaláveis e prontos para crescer com o seu negócio.',
-    items: ['APIs REST com Node.js e Python', 'Arquitetura serverless na AWS', 'Banco de dados e performance', 'Integrações e automações'],
+    title: 'Sistemas & Integrações',
+    description: 'O motor que faz tudo funcionar nos bastidores — seguro, estável e pronto para crescer com você.',
+    items: ['Integração com pagamentos e WhatsApp', 'Painel para gerenciar seu negócio', 'Conexão entre plataformas e serviços', 'Sistema que não trava com muitos usuários'],
     icon: 'server',
   },
 ]

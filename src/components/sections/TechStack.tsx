@@ -3,11 +3,24 @@ import { skillGroups } from '@/data/skills'
 import { revealUp } from '@/lib/motion'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 
-// Um único movimento por card (fade + subida curta). Os chips não animam
-// individualmente — eles já chegam junto com o card — e o hover só troca
-// cor/sombra via CSS, sem mover nada. Isso evita o "tremor" causado por
-// elementos que mudam de posição debaixo do cursor.
-const COLUMNS = 4 // lg:grid-cols-4 — o stagger reinicia a cada linha do grid
+const COLUMNS = 4
+
+const chipContainer = {
+  hidden: {},
+  visible: {
+    transition: { staggerChildren: 0.05, delayChildren: 0.15 },
+  },
+}
+
+const chipItem = {
+  hidden: { opacity: 0, scale: 0.8, y: 6 },
+  visible: {
+    opacity: 1,
+    scale: 1,
+    y: 0,
+    transition: { duration: 0.25, ease: 'easeOut' },
+  },
+}
 
 export function TechStack() {
   return (
@@ -29,23 +42,30 @@ export function TechStack() {
               variants={revealUp}
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: true, margin: '-60px' }}
+              viewport={{ once: false, margin: '-60px' }}
               className="rounded-2xl border border-line bg-surface p-6 shadow-card transition-[border-color,box-shadow] duration-300 hover:border-accent/50 hover:shadow-cardHover"
             >
               <h3 className="text-sm font-semibold uppercase tracking-wide text-accent">
                 {group.category}
               </h3>
 
-              <ul className="mt-4 flex flex-wrap gap-2">
+              <motion.ul
+                className="mt-4 flex flex-wrap gap-2"
+                variants={chipContainer}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: false, margin: '-60px' }}
+              >
                 {group.items.map((item) => (
-                  <li
+                  <motion.li
                     key={item}
+                    variants={chipItem}
                     className="rounded-full bg-accent-soft px-3 py-1 font-mono text-xs text-accent-dim transition-colors duration-200 hover:bg-accent hover:text-white"
                   >
                     {item}
-                  </li>
+                  </motion.li>
                 ))}
-              </ul>
+              </motion.ul>
             </motion.div>
           ))}
         </div>

@@ -7,3 +7,6 @@ dist
 *.tsbuildinfo
 .vercel
 .env*
+
+# Large originals (keep compressed versions only)
+src/assets/about-photo-original.jpg

@@ -1,7 +1,15 @@
 import { motion } from 'framer-motion'
+import { Layers, Brain, Server } from 'lucide-react'
 import { services } from '@/data/services'
+import { Service } from '@/types'
 import { SectionTitle } from '@/components/ui/SectionTitle'
 import { revealUp } from '@/lib/motion'
+
+const iconMap: Record<Service['icon'], React.ElementType> = {
+  layers: Layers,
+  brain: Brain,
+  server: Server,
+}
 
 export function Services() {
   return (
@@ -14,28 +22,34 @@ export function Services() {
         />
 
         <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-3">
-          {services.map((service, index) => (
-            <motion.div
-              key={service.id}
-              custom={(index % 3) * 0.06}
-              variants={revealUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, margin: '-60px' }}
-              className="rounded-2xl border border-line bg-surface p-8 transition-[border-color,box-shadow] duration-300 hover:border-accent/50 hover:shadow-cardHover"
-            >
-              <h3 className="text-base font-semibold text-ink">{service.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted">{service.description}</p>
-              <ul className="mt-6 space-y-2">
-                {service.items.map((item) => (
-                  <li key={item} className="flex items-center gap-2 text-sm text-ink">
-                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
-          ))}
+          {services.map((service, index) => {
+            const Icon = iconMap[service.icon]
+            return (
+              <motion.div
+                key={service.id}
+                custom={(index % 3) * 0.06}
+                variants={revealUp}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, margin: '-60px' }}
+                className="rounded-2xl border border-line bg-surface p-8 transition-[border-color,box-shadow] duration-300 hover:border-accent/50 hover:shadow-cardHover"
+              >
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-soft text-accent">
+                  <Icon size={20} aria-hidden="true" />
+                </div>
+                <h3 className="mt-5 text-base font-semibold text-ink">{service.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted">{service.description}</p>
+                <ul className="mt-6 space-y-2">
+                  {service.items.map((item) => (
+                    <li key={item} className="flex items-center gap-2 text-sm text-ink">
+                      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            )
+          })}
         </div>
 
         <motion.div

@@ -45,6 +45,14 @@ export interface SkillGroup {
   items: string[]
 }
 
+export interface Service {
+  id: string
+  title: string
+  description: string
+  items: string[]
+  icon: 'layers' | 'brain' | 'server'
+}
+
 export interface ExperienceItem {
   id: string
   role: string
@@ -54,4 +62,3 @@ export interface ExperienceItem {
 }
 
 export type ThemeMode = 'light' | 'dark'
-

@@ -15,7 +15,6 @@ const containerVariants = {
   },
 }
 
-// Entrada simples: fade + leve subida, sem scale/spring.
 const cardVariants = {
   hidden: { opacity: 0, y: 24 },
   visible: {
@@ -32,8 +31,9 @@ export function RecentWork() {
     <section id="work" className="py-24 sm:py-28">
       <div className="container-page">
         <SectionTitle
-          title="Meus Trabalhos Recentes"
-          description="Aqui estão algumas empresas onde trabalhei."
+          eyebrow="Carreira"
+          title="Experiência Profissional"
+          description="Empresas onde apliquei tecnologia para resolver problemas reais."
         />
 
         <motion.div

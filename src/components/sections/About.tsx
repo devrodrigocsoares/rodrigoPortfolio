@@ -72,7 +72,7 @@ export function About() {
             }
           >
             <h2 className="text-balance text-3xl font-bold tracking-tight sm:text-4xl">
-              Olá, sou Rodrigo. Prazer em conhecê-lo!
+              Olá, sou Rodrigo.
             </h2>
             <p className="mt-5 text-sm leading-relaxed text-white/75 sm:text-base">
               Minha formação acadêmica inclui bacharelado em Sistemas de Informação e curso

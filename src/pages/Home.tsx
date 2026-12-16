@@ -2,6 +2,7 @@ import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
 import { Hero } from '@/components/sections/Hero'
 import { About } from '@/components/sections/About'
+import { Services } from '@/components/sections/Services'
 import { TechStack } from '@/components/sections/TechStack'
 import { RecentWork } from '@/components/sections/RecentWork'
 import { Projects } from '@/components/sections/Projects'
@@ -22,6 +23,7 @@ export function Home() {
       <main id="main-content" className="flex-1">
         <Hero />
         <About />
+        <Services />
         <TechStack />
         <RecentWork />
         <Projects />

@@ -75,12 +75,11 @@ export function About() {
               Olá, sou Rodrigo.
             </h2>
             <p className="mt-5 text-sm leading-relaxed text-white/75 sm:text-base">
-              Minha formação acadêmica inclui bacharelado em Sistemas de Informação e curso
-              técnico em Informática pelo IFCE, campus Cedro. Ao longo da minha trajetória
-              educacional, participei ativamente de projetos de extensão interdisciplinares,
-              do programa PIBIC Júnior e atuei como monitor voluntário. Essas experiências
-              foram fundamentais para desenvolver minhas habilidades colaborativas e minha
-              capacidade de trabalhar efetivamente em equipe.
+              Sou engenheiro de software com foco em IA e machine learning, atuando
+              profissionalmente desde 2023 na Compasso UOL. Trabalho no desenvolvimento
+              de sistemas inteligentes, APIs escaláveis e interfaces modernas — do design
+              ao deploy. Tenho formação em Sistemas de Informação pelo IFCE e acredito
+              que tecnologia só tem valor quando resolve problemas reais.
             </p>
           </motion.div>
         </div>

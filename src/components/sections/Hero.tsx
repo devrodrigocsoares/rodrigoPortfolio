@@ -98,6 +98,48 @@ export function Hero() {
           Combino engenharia de software, inteligência artificial
           e pensamento de produto para transformar ideias complexas em soluções simples.
         </motion.p>
+
+        <motion.div
+          initial="hidden"
+          animate="visible"
+          custom={0.3}
+          variants={revealUp}
+          className="mt-8 flex flex-wrap gap-4"
+        >
+          <a
+            href="#contact"
+            className="rounded-xl bg-accent px-6 py-3 font-medium text-white transition-[box-shadow,transform] duration-200 hover:shadow-[0_10px_24px_-8px_rgb(var(--c-accent)/0.55)] active:scale-[0.98]"
+          >
+            Vamos conversar
+          </a>
+          <a
+            href="#projects"
+            className="rounded-xl border border-line px-6 py-3 font-medium text-ink transition-colors duration-200 hover:border-accent/50 hover:text-accent"
+          >
+            Ver projetos
+          </a>
+        </motion.div>
+
+        <motion.div
+          initial="hidden"
+          animate="visible"
+          custom={0.4}
+          variants={revealUp}
+          className="mt-12 flex flex-wrap gap-8"
+        >
+          <div>
+            <p className="text-2xl font-bold text-ink">3+</p>
+            <p className="mt-0.5 text-sm text-muted">anos de experiência</p>
+          </div>
+          <div>
+            <p className="text-2xl font-bold text-ink">Full Stack</p>
+            <p className="mt-0.5 text-sm text-muted">do design ao deploy</p>
+          </div>
+          <div>
+            <p className="text-2xl font-bold text-ink">IA & ML</p>
+            <p className="mt-0.5 text-sm text-muted">em produção</p>
+          </div>
+        </motion.div>
       </motion.div>
        
 

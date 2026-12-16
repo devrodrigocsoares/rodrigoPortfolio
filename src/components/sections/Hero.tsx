@@ -18,7 +18,7 @@ export function Hero() {
   const { textDev } = useTypewriter(heroDev,  { disabled: prefersReducedMotion })
 
   return (
-   <section id="top" className="relative overflow-hidden pb-20 sm:pt-10 lg:pt-32 ">
+   <section id="top" className="relative overflow-hidden pt-10 pb-20 sm:pt-16 lg:pt-32">
   <div className="container-page flex min-h-[calc(100vh-8rem)] flex-col items-center justify-center lg:text-center sm:items-start sm:text-left">
     <div className="mx-auto max-w-4xl">
 

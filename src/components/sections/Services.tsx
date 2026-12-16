@@ -21,7 +21,7 @@ export function Services() {
           description="Atuo em todas as camadas do produto, do design ao back-end, com foco em resultados reais."
         />
 
-        <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-3">
+        <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service, index) => {
             const Icon = iconMap[service.icon]
             return (

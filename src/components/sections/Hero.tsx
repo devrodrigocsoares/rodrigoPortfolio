@@ -125,7 +125,7 @@ export function Hero() {
           animate="visible"
           custom={0.4}
           variants={revealUp}
-          className="mt-12 flex flex-wrap gap-8"
+          className="mt-12 flex flex-wrap gap-x-6 gap-y-4 sm:gap-8"
         >
           <div>
             <p className="text-2xl font-bold text-ink">3+</p>
@@ -141,7 +141,7 @@ export function Hero() {
           </div>
         </motion.div>
       </motion.div>
-       
+
 
       </div>
 

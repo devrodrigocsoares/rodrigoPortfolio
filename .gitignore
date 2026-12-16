@@ -5,3 +5,5 @@ dist
 
 # Build cache
 *.tsbuildinfo
+.vercel
+.env*

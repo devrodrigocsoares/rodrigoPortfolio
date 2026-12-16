@@ -3,9 +3,9 @@ import { Service } from '@/types'
 export const services: Service[] = [
   {
     id: 'frontend',
-    title: 'Desenvolvimento Frontend',
-    description: 'Interfaces modernas, rápidas e responsivas que os usuários adoram usar.',
-    items: ['React & Next.js', 'Design systems', 'Animações e microinterações', 'Performance e acessibilidade'],
+    title: 'Sites & Aplicativos Web',
+    description: 'Landing pages, sistemas web e aplicativos modernos que convertem e encantam.',
+    items: ['Landing pages e sites institucionais', 'Aplicativos web completos', 'React & Next.js', 'Performance e acessibilidade'],
     icon: 'layers',
   },
   {

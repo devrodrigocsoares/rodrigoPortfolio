@@ -86,11 +86,13 @@ export function Hero() {
       >
         <p className="max-w-2xl sm:text-xl lg:text-xl font-medium leading-relaxed text-ink ">
           Engenheiro de software focado em criar
-          <span className="text-accent">{' produtos modernos'}</span>
-          ,
-          <span className="text-accent">{' sistemas inteligentes'}</span>
-          {' e'}
-          <span className="text-accent">{' experiências digitais significativas'}</span>
+          <span className="text-accent">{' landing pages'}</span>
+          {', '}
+          <span className="text-accent">{'sistemas'}</span>
+          {', '}
+          <span className="text-accent">{'aplicativos'}</span>
+          {' e '}
+          <span className="text-accent">{'soluções com IA'}</span>
           .
         </p>
 

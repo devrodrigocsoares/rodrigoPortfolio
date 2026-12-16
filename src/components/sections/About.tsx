@@ -31,8 +31,9 @@ function AboutPhoto({ src }: { src: string }) {
         ref={imgRef}
         src={src}
         alt={aboutPhoto.alt}
-        loading="lazy"
+        loading="eager"
         decoding="async"
+        fetchPriority="high"
         onLoad={() => setLoaded(true)}
         style={{ objectPosition: aboutPhoto.objectPosition }}
         className={`about-photo absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ease-out ${

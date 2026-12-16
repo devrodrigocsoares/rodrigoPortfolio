@@ -125,19 +125,19 @@ export function Hero() {
           animate="visible"
           custom={0.4}
           variants={revealUp}
-          className="mt-12 flex flex-wrap gap-x-6 gap-y-4 sm:gap-8"
+          className="mt-12 grid grid-cols-3 gap-x-2 sm:flex sm:flex-wrap sm:gap-8"
         >
           <div>
             <p className="text-2xl font-bold text-ink">3+</p>
-            <p className="mt-0.5 text-sm text-muted">anos de experiência</p>
+            <p className="mt-0.5 text-xs text-muted sm:text-sm">anos de experiência</p>
           </div>
           <div>
             <p className="text-2xl font-bold text-ink">Full Stack</p>
-            <p className="mt-0.5 text-sm text-muted">do design ao deploy</p>
+            <p className="mt-0.5 text-xs text-muted sm:text-sm">do design ao deploy</p>
           </div>
           <div>
             <p className="text-2xl font-bold text-ink">IA & ML</p>
-            <p className="mt-0.5 text-sm text-muted">em produção</p>
+            <p className="mt-0.5 text-xs text-muted sm:text-sm">em produção</p>
           </div>
         </motion.div>
       </motion.div>

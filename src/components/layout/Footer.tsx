@@ -17,7 +17,7 @@ export function Footer() {
         <span className="font-display text-2xl font-extrabold">{'{R}'}</span>
 
         <p className="max-w-sm text-sm leading-relaxed text-white/60">
-          Living, learning, &amp; leveling up one day at a time.
+          Vivendo, aprendendo e evoluindo um dia de cada vez.
         </p>
 
         <ul className="flex flex-wrap items-center justify-center gap-3">
@@ -41,7 +41,7 @@ export function Footer() {
         </ul>
 
         <p className="text-xs font-mono text-white/40">
-          Handcrafted by me <span aria-hidden="true">•</span> Rodrigo Cadeira Soares
+          Feito com carinho por mim <span aria-hidden="true">•</span> Rodrigo Cadeira Soares
         </p>
       </div>
     </footer>

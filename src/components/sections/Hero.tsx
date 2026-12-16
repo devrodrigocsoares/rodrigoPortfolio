@@ -85,18 +85,18 @@ export function Hero() {
         variants={revealUp}
       >
         <p className="max-w-2xl sm:text-xl lg:text-xl font-medium leading-relaxed text-ink ">
-          Software engineer focused on building
-          <span className="text-accent">{' modern products'}</span>
+          Engenheiro de software focado em criar
+          <span className="text-accent">{' produtos modernos'}</span>
           ,
-          <span className="text-accent">{' intelligent systems'}</span>
-          {' and'}
-          <span className="text-accent">{' meaningful digital experiences'}</span>
+          <span className="text-accent">{' sistemas inteligentes'}</span>
+          {' e'}
+          <span className="text-accent">{' experiências digitais significativas'}</span>
           .
         </p>
 
         <motion.p className="mt-5 max-w-xl text-base leading-relaxed text-muted transition-colors hover:text-ink">
-          I combine software engineering, artificial intelligence
-          and product thinking to turn complex ideas into simple solutions.
+          Combino engenharia de software, inteligência artificial
+          e pensamento de produto para transformar ideias complexas em soluções simples.
         </motion.p>
       </motion.div>
        

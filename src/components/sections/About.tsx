@@ -92,15 +92,15 @@ export function About() {
             }
           >
             <h2 className="text-balance text-3xl font-bold tracking-tight sm:text-4xl">
-              Hi, I&apos;m Rodrigo. Nice to meet you!
+              Olá, sou Rodrigo. Prazer em conhecê-lo!
             </h2>
             <p className="mt-5 text-sm leading-relaxed text-white/75 sm:text-base">
-              My academic background includes a bachelor&apos;s degree in Information Systems and a
-              technical degree in Computer Science from IFCE, Cedro campus. Throughout my
-              educational journey, I actively participated in interdisciplinary extension
-              projects, the PIBIC Junior program, and volunteered as a mentor. These experiences
-              were crucial in developing my collaborative skills and enhancing my ability to work
-              effectively in teams.
+              Minha formação acadêmica inclui bacharelado em Sistemas de Informação e curso
+              técnico em Informática pelo IFCE, campus Cedro. Ao longo da minha trajetória
+              educacional, participei ativamente de projetos de extensão interdisciplinares,
+              do programa PIBIC Júnior e atuei como monitor voluntário. Essas experiências
+              foram fundamentais para desenvolver minhas habilidades colaborativas e minha
+              capacidade de trabalhar efetivamente em equipe.
             </p>
           </motion.div>
         </div>

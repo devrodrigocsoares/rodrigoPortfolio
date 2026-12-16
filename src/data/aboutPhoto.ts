@@ -17,7 +17,7 @@ const files = import.meta.glob('/src/assets/about-photo.{jpg,jpeg,png,webp,avif}
 
 export const aboutPhoto = {
   src: Object.values(files)[0] as string | undefined,
-  alt: 'Portrait of Rodrigo Soares',
+  alt: 'Foto de Rodrigo Soares',
   /**
    * CSS `object-position`: which part of the photo stays in frame when it gets cropped
    * (the frame is a tall column on desktop and a wide banner on mobile).

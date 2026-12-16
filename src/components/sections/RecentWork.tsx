@@ -32,8 +32,8 @@ export function RecentWork() {
     <section id="work" className="py-24 sm:py-28">
       <div className="container-page">
         <SectionTitle
-          title="My Recent Work"
-          description="Here are some companies I've worked for."
+          title="Meus Trabalhos Recentes"
+          description="Aqui estão algumas empresas onde trabalhei."
         />
 
         <motion.div
@@ -86,7 +86,7 @@ export function RecentWork() {
             rel="noreferrer noopener"
             icon={<Linkedin size={16} aria-hidden="true" />}
           >
-            See more on LinkedIn
+            Ver mais no LinkedIn
           </Button>
         </div>
       </div>

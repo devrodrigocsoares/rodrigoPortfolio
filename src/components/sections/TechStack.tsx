@@ -15,9 +15,9 @@ export function TechStack() {
       <div className="container-page">
         <div id="tech-stack-heading">
           <SectionTitle
-            eyebrow="Toolbox"
-            title="Technologies I work with"
-            description="The languages, frameworks, and infrastructure I reach for most, grouped by where they sit in the stack."
+            eyebrow="Ferramentas"
+            title="Tecnologias com as quais trabalho"
+            description="As linguagens, frameworks e infraestrutura que mais utilizo, agrupadas por onde se encaixam na stack."
           />
         </div>
 

@@ -16,8 +16,8 @@ export function Projects() {
       <div className="container-page">
         <SectionTitle
           tone="dark"
-          title="Featured Projects"
-          description="Explore some of my recent work built with modern technologies, best practices, and attention to detail."
+          title="Projetos em Destaque"
+          description="Explore alguns dos meus trabalhos recentes construídos com tecnologias modernas, boas práticas e atenção aos detalhes."
         />
 
         {/* Projects Grid */}
@@ -55,16 +55,16 @@ export function Projects() {
           className="mx-auto mt-24 max-w-2xl scroll-mt-24 rounded-2xl border border-white/10 bg-white/5 px-6 py-12 text-center backdrop-blur-sm transition-colors duration-300 sm:px-10 sm:py-16 hover:border-white/20"
         >
           <p className="flex items-center justify-center gap-2 text-base font-semibold text-white/70 sm:text-lg">
-            Got an idea? <span aria-hidden="true">→</span>
+            Tem uma ideia? <span aria-hidden="true">→</span>
           </p>
 
           <h3 className="mt-3 text-2xl font-bold text-white transition-colors hover:text-accent sm:text-3xl">
-            Let&apos;s build something amazing together
+            Vamos construir algo incrível juntos
           </h3>
 
           <p className="mt-4 text-sm leading-relaxed text-white/60 sm:text-base">
-            I&apos;m always interested in hearing about new projects, interesting ideas, and partnerships.
-            Feel free to reach out!
+            Estou sempre interessado em ouvir sobre novos projetos, ideias interessantes e parcerias.
+            Fique à vontade para entrar em contato!
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center sm:gap-4">
@@ -76,7 +76,7 @@ export function Projects() {
               icon={<MessageSquare size={18} aria-hidden="true" />}
               className="w-full sm:w-auto"
             >
-              Let&apos;s chat on WhatsApp
+              Vamos conversar no WhatsApp
             </Button>
           </div>
         </motion.div>

@@ -25,10 +25,10 @@ export function ProjectsError({ error, onRetry }: ProjectsErrorProps) {
 
       <div>
         <h3 className="text-xl font-semibold text-ink sm:text-2xl">
-          Unable to load projects
+          Não foi possível carregar os projetos
         </h3>
         <p className="mt-2 text-sm leading-relaxed text-muted sm:text-base">
-          There was an issue connecting to GitHub. Please try again or come back later.
+          Houve um problema ao conectar com o GitHub. Tente novamente ou volte mais tarde.
         </p>
       </div>
 
@@ -36,9 +36,9 @@ export function ProjectsError({ error, onRetry }: ProjectsErrorProps) {
         onClick={onRetry}
         variant="default"
         className="mt-2"
-        aria-label="Retry loading projects"
+        aria-label="Tentar carregar projetos novamente"
       >
-        Try again
+        Tentar novamente
       </Button>
 
       {/* Hidden error details for debugging (shown in console) */}

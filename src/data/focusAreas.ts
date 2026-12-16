@@ -5,30 +5,30 @@ export const focusAreas: FocusArea[] = [
     icon: 'layers',
     title: 'Designer',
     description:
-      'I value simple content structure, clean design patterns, and thoughtful interactions.',
+      'Valorizo estrutura de conteúdo simples, padrões de design limpos e interações bem pensadas.',
     groups: [
-      { label: 'Things I enjoy designing', items: ['UX', 'UI', 'Web'] },
-      { label: 'Design tools', items: ['Figma'] },
+      { label: 'O que gosto de criar', items: ['UX', 'UI', 'Web'] },
+      { label: 'Ferramentas de design', items: ['Figma'] },
     ],
   },
   {
     icon: 'terminal',
-    title: 'Frontend Developer',
+    title: 'Dev Frontend',
     description:
-      'I like to code things from scratch, and enjoy bringing ideas to life in the browser.',
+      'Gosto de programar do zero e de dar vida às ideias no navegador.',
     groups: [
-      { label: 'Languages I speak', items: ['HTML5', 'CSS3', 'JavaScript', 'ReactJS'] },
-      { label: 'Dev tools', items: ['Bootstrap', 'Tailwind CSS'] },
+      { label: 'Linguagens que falo', items: ['HTML5', 'CSS3', 'JavaScript', 'ReactJS'] },
+      { label: 'Ferramentas', items: ['Bootstrap', 'Tailwind CSS'] },
     ],
   },
   {
     icon: 'server',
-    title: 'Backend Developer',
+    title: 'Dev Backend',
     description:
-      'Integrating machine learning and business rules in the back-end automates decisions and improves the user experience.',
+      'Integrar machine learning e regras de negócio no back-end automatiza decisões e melhora a experiência do usuário.',
     groups: [
-      { label: 'Languages I speak', items: ['C', 'JavaScript', 'TypeScript', 'Python'] },
-      { label: 'Dev tools', items: ['PostgreSQL', 'MongoDB', 'Node', 'AWS'] },
+      { label: 'Linguagens que falo', items: ['C', 'JavaScript', 'TypeScript', 'Python'] },
+      { label: 'Ferramentas', items: ['PostgreSQL', 'MongoDB', 'Node', 'AWS'] },
     ],
   },
 ]

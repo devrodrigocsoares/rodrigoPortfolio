@@ -7,7 +7,7 @@ export const workHighlights: WorkHighlight[] = [
     company: 'Compasso UOL',
     role: 'AI & ML Engineer',
     image: 'https://esginside.com.br/wp-content/uploads/2024/06/compass-UOL-jpg.webp',
-    description:'Developed scalable cloud solutions using Node.js, Docker, Python, FastAPI, and AWS, integrating machine learning with SageMaker, serverless applications, generative AI with Bedrock, chatbots with Lex, and AI services such as Polly and Rekognition.',
+    description:'Desenvolvi soluções escaláveis em nuvem com Node.js, Docker, Python, FastAPI e AWS, integrando machine learning com SageMaker, aplicações serverless, IA generativa com Bedrock, chatbots com Lex e serviços de IA como Polly e Rekognition.',
     period: '2023',
     linkedinUrl: 'https://www.linkedin.com/company/compass-uol/',
   },

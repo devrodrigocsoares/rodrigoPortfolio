@@ -144,7 +144,7 @@ export function Header() {
             href="#contact"
             className="rounded-xl bg-accent px-6 py-2.5 font-medium text-white transition-[box-shadow,transform] duration-200 hover:shadow-[0_10px_24px_-8px_rgb(var(--c-accent)/0.55)] active:scale-[0.98]"
           >
-            Let&apos;s talk
+            Vamos conversar
           </a>
         </div>
 
@@ -159,7 +159,7 @@ export function Header() {
                 ? 'border-accent bg-accent/10 text-accent'
                 : 'border-ink/15 text-ink hover:border-accent/50'
             }`}
-            aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-label={isMenuOpen ? 'Fechar menu' : 'Abrir menu'}
             aria-expanded={isMenuOpen}
             aria-controls="mobile-menu"
             onClick={() => setIsMenuOpen((open) => !open)}
@@ -219,7 +219,7 @@ export function Header() {
                   onClick={() => setIsMenuOpen(false)}
                   className="btn btn-solid w-full justify-center"
                 >
-                  Let&apos;s talk
+                  Vamos conversar
                 </a>
               </li>
             </ul>

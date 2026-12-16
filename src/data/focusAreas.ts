@@ -7,8 +7,8 @@ export const focusAreas: FocusArea[] = [
     description:
       'Valorizo estrutura de conteúdo simples, padrões de design limpos e interações bem pensadas.',
     groups: [
-      { label: 'O que gosto de criar', items: ['UX', 'UI', 'Web'] },
-      { label: 'Ferramentas de design', items: ['Figma'] },
+      { label: 'Especialidades', items: ['UX', 'UI', 'Web'] },
+      { label: 'Ferramentas', items: ['Figma'] },
     ],
   },
   {
@@ -17,7 +17,7 @@ export const focusAreas: FocusArea[] = [
     description:
       'Gosto de programar do zero e de dar vida às ideias no navegador.',
     groups: [
-      { label: 'Linguagens que falo', items: ['HTML5', 'CSS3', 'JavaScript', 'ReactJS'] },
+      { label: 'Linguagens', items: ['HTML5', 'CSS3', 'JavaScript', 'ReactJS'] },
       { label: 'Ferramentas', items: ['Bootstrap', 'Tailwind CSS'] },
     ],
   },
@@ -27,7 +27,7 @@ export const focusAreas: FocusArea[] = [
     description:
       'Integrar machine learning e regras de negócio no back-end automatiza decisões e melhora a experiência do usuário.',
     groups: [
-      { label: 'Linguagens que falo', items: ['C', 'JavaScript', 'TypeScript', 'Python'] },
+      { label: 'Linguagens', items: ['C', 'JavaScript', 'TypeScript', 'Python'] },
       { label: 'Ferramentas', items: ['PostgreSQL', 'MongoDB', 'Node', 'AWS'] },
     ],
   },

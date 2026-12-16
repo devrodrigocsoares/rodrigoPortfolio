@@ -5,30 +5,27 @@ export const focusAreas: FocusArea[] = [
     icon: 'layers',
     title: 'Designer',
     description:
-      'Valorizo estrutura de conteúdo simples, padrões de design limpos e interações bem pensadas.',
+      'Design pra mim não é sobre deixar bonito. É sobre fazer o usuário chegar onde precisa sem nem perceber o caminho. Quando isso acontece, o trabalho foi bem feito.',
     groups: [
-      { label: 'Especialidades', items: ['UX', 'UI', 'Web'] },
-      { label: 'Ferramentas', items: ['Figma'] },
+      { label: 'O que entrego', items: ['Interfaces intuitivas', 'Protótipos no Figma', 'Design Systems'] },
     ],
   },
   {
     icon: 'terminal',
     title: 'Dev Frontend',
     description:
-      'Gosto de programar do zero e de dar vida às ideias no navegador.',
+      'Gosto quando o front está tão bem feito que parece que simplesmente funciona. Sem travar, sem quebrar, sem surpresa. É isso que busco em cada projeto.',
     groups: [
-      { label: 'Linguagens', items: ['HTML5', 'CSS3', 'JavaScript', 'ReactJS'] },
-      { label: 'Ferramentas', items: ['Bootstrap', 'Tailwind CSS'] },
+      { label: 'O que entrego', items: ['SPAs com React', 'Alta performance', 'Mobile-first'] },
     ],
   },
   {
     icon: 'server',
     title: 'Dev Backend',
     description:
-      'Integrar machine learning e regras de negócio no back-end automatiza decisões e melhora a experiência do usuário.',
+      'Trabalho no back-end porque é onde a lógica real mora. Quando você adiciona IA a essa lógica, o sistema começa a trabalhar por você. Isso me motiva.',
     groups: [
-      { label: 'Linguagens', items: ['C', 'JavaScript', 'TypeScript', 'Python'] },
-      { label: 'Ferramentas', items: ['PostgreSQL', 'MongoDB', 'Node', 'AWS'] },
+      { label: 'O que entrego', items: ['APIs robustas', 'Integração com IA', 'Cloud AWS'] },
     ],
   },
 ]

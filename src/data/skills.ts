@@ -3,7 +3,7 @@ import { SkillGroup } from '@/types'
 export const skillGroups: SkillGroup[] = [
   {
     category: 'Frontend',
-    items: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'Tailwind CSS', 'Bootstrap', 'Vite', 'Framer Motion'],
+    items: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'Tailwind CSS', 'Bootstrap', 'Framer Motion'],
   },
   {
     category: 'Backend',
@@ -11,7 +11,7 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     category: 'Database',
-    items: ['PostgreSQL', 'MySQL', 'MongoDB'],
+    items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Supabase'],
   },
   {
     category: 'DevOps/Cloud',

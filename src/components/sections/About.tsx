@@ -52,7 +52,7 @@ export function About() {
       {/* Intro band: portrait in the background, copy in the foreground */}
       <div
         className={`relative ${
-          photoSrc ? 'pt-[14rem] sm:pt-[20rem] lg:flex lg:min-h-[36rem] lg:items-center lg:pb-16 lg:pt-32 xl:min-h-[40rem]' : 'pt-20'
+          photoSrc ? 'pt-[19rem] sm:pt-[22rem] lg:flex lg:min-h-[36rem] lg:items-center lg:pb-16 lg:pt-32 xl:min-h-[40rem]' : 'pt-20'
         }`}
       >
         {photoSrc && <AboutPhoto src={photoSrc} />}

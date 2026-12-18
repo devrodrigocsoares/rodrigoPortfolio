@@ -494,12 +494,12 @@ export function Admin() {
         <div className="flex flex-1 flex-col overflow-hidden relative">
 
           {/* Filters */}
-          <div className="flex shrink-0 items-center gap-1 overflow-x-auto border-b border-line bg-paper px-6 py-2">
+          <div className="flex shrink-0 flex-wrap gap-1 border-b border-line bg-paper px-4 py-2 sm:px-6">
             {FILTERS.map(({ key, label }) => {
               const count = key === 'todos' ? data.length : data.filter(o => o.status === key).length
               return (
                 <button key={key} onClick={() => setFilter(key)}
-                  className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-medium transition-all ${
+                  className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-all ${
                     filter === key ? 'bg-ink text-paper' : 'text-muted hover:text-ink'
                   }`}>
                   {label}

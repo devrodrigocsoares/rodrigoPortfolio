@@ -307,7 +307,15 @@ function Step5({ d, set }: { d: FormData; set: (k: keyof FormData, v: string) =>
       <h2 className="text-xl font-bold text-ink">Seus dados para contato</h2>
       <p className="text-sm text-muted">Entrarei em contato em até 24 horas com uma proposta personalizada.</p>
       <Input label="Nome completo" placeholder="Seu nome" value={d.nome} onChange={v => set('nome', v)} required />
-      <Input label="WhatsApp" placeholder="(88) 99999-9999" value={d.whatsapp} onChange={v => set('whatsapp', v)} type="tel" required />
+      <Input label="WhatsApp" placeholder="(88) 99999-9999" value={d.whatsapp}
+        onChange={v => {
+          const digits = v.replace(/\D/g, '').slice(0, 11)
+          let masked = digits
+          if (digits.length > 2) masked = `(${digits.slice(0,2)}) ${digits.slice(2)}`
+          if (digits.length > 7) masked = `(${digits.slice(0,2)}) ${digits.slice(2,7)}-${digits.slice(7)}`
+          set('whatsapp', masked)
+        }}
+        type="tel" required />
       <Input label="E-mail" placeholder="seu@email.com" value={d.email} onChange={v => set('email', v)} type="email" />
       <div>
         <p className="mb-2 text-sm font-medium text-ink">Como me conheceu?</p>

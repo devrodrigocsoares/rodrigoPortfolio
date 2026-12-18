@@ -111,6 +111,7 @@ const T = {
 } as const
 
 type ThemeKey = keyof typeof T
+type Theme = { page: string; header: string; stats: string; filterBar: string; table: string; tableHead: string; tableRow: string; tableRowSel: string; panel: string; panelField: string; login: string; loginCard: string; input: string; inputErr: string; inputFocus: string; text: string; textSub: string; textMuted: string; iconBtn: string; filterActive: string; filterInact: string; statVal: string; statLbl: string; divider: string; badge: Record<string, string>; statusBtn: (active: boolean, s: string) => string }
 
 // ─── Maps ─────────────────────────────────────────────────────────────────────
 
@@ -145,7 +146,7 @@ function timeAgo(iso: string) {
 
 // ─── Badge ────────────────────────────────────────────────────────────────────
 
-function Badge({ status, t }: { status: string; t: typeof T.light }) {
+function Badge({ status, t }: { status: string; t: Theme }) {
   const cls = t.badge[status as keyof typeof t.badge] ?? 'bg-gray-100 text-gray-500 ring-gray-200'
   return (
     <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset capitalize ${cls}`}>
@@ -158,7 +159,7 @@ function Badge({ status, t }: { status: string; t: typeof T.light }) {
 // ─── Detail Panel ─────────────────────────────────────────────────────────────
 
 function DetailPanel({ o, token, onClose, onUpdate, t }: {
-  o: Orcamento; token: string; onClose: () => void; onUpdate: () => void; t: typeof T.light
+  o: Orcamento; token: string; onClose: () => void; onUpdate: () => void; t: Theme
 }) {
   const [status, setStatus] = useState(o.status)
   const [saving, setSaving] = useState(false)
@@ -247,7 +248,7 @@ function DetailPanel({ o, token, onClose, onUpdate, t }: {
 // ─── Table Row ────────────────────────────────────────────────────────────────
 
 function TableRow({ o, selected, onClick, t }: {
-  o: Orcamento; selected: boolean; onClick: () => void; t: typeof T.light
+  o: Orcamento; selected: boolean; onClick: () => void; t: Theme
 }) {
   return (
     <motion.tr initial={{ opacity: 0 }} animate={{ opacity: 1 }}
@@ -282,7 +283,7 @@ function TableRow({ o, selected, onClick, t }: {
 
 // ─── Login ────────────────────────────────────────────────────────────────────
 
-function Login({ onLogin, t }: { onLogin: (token: string) => void; t: typeof T.light }) {
+function Login({ onLogin, t }: { onLogin: (token: string) => void; t: Theme }) {
   const [password, setPassword] = useState('')
   const [show, setShow] = useState(false)
   const [error, setError] = useState('')

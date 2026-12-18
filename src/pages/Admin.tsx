@@ -219,6 +219,7 @@ function Card({ o, token, onUpdate }: { o: Orcamento; token: string; onUpdate: (
 
 function Login({ onLogin }: { onLogin: (token: string) => void }) {
   const [password, setPassword] = useState('')
+  const [show, setShow] = useState(false)
   const [error, setError] = useState(false)
 
   const submit = async (e: React.FormEvent) => {
@@ -247,17 +248,26 @@ function Login({ onLogin }: { onLogin: (token: string) => void }) {
           <p className="text-xs font-mono text-white/30">rodrigosoares.dev.br</p>
           <h1 className="mt-1 text-xl font-bold text-white">Painel Admin</h1>
         </div>
-        <input
-          type="password"
-          value={password}
-          onChange={e => setPassword(e.target.value)}
-          placeholder="Senha de acesso"
-          className={`w-full rounded-xl border px-4 py-3 text-sm text-white outline-none transition-all ${
-            error
-              ? 'border-red-500/50 bg-red-500/5'
-              : 'border-white/10 bg-white/5 focus:border-blue-500/50'
-          }`}
-        />
+        <div className="relative">
+          <input
+            type={show ? 'text' : 'password'}
+            value={password}
+            onChange={e => setPassword(e.target.value)}
+            placeholder="Senha de acesso"
+            className={`w-full rounded-xl border px-4 py-3 pr-12 text-sm text-white outline-none transition-all ${
+              error
+                ? 'border-red-500/50 bg-red-500/5'
+                : 'border-white/10 bg-white/5 focus:border-blue-500/50'
+            }`}
+          />
+          <button
+            type="button"
+            onClick={() => setShow(v => !v)}
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-white/30 hover:text-white/70 transition-colors"
+          >
+            {show ? 'ocultar' : 'mostrar'}
+          </button>
+        </div>
         {error && <p className="text-xs text-red-400">Senha incorreta</p>}
         <button
           type="submit"

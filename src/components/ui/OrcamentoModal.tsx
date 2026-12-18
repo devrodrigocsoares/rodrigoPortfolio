@@ -183,15 +183,27 @@ function gerarPDF(d: FormData): jsPDF {
   return doc
 }
 
-// ─── WhatsApp message ─────────────────────────────────────────────────────────
+// ─── Upload PDF and open WhatsApp ─────────────────────────────────────────────
 
-function gerarMensagemWA(d: FormData): string {
+async function uploadPDF(blob: Blob, filename: string): Promise<string | null> {
+  try {
+    const form = new FormData()
+    form.append('file', blob, filename)
+    const res = await fetch('https://file.io?expires=14d', { method: 'POST', body: form })
+    const json = await res.json()
+    return json.success ? json.link : null
+  } catch {
+    return null
+  }
+}
+
+function gerarMensagemWA(d: FormData, pdfUrl: string | null): string {
   const servico = SERVICOS.find(s => s.id === d.tipoServico)?.label ?? d.tipoServico
   const prazo = PRAZO_OPTS.find(p => p.id === d.prazo)?.label ?? d.prazo
   const invest = INVEST_OPTS.find(i => i.id === d.investimento)?.label ?? d.investimento
 
   return encodeURIComponent(
-    `Olá, Rodrigo! Preenchi o formulário de orçamento no seu site. Segue meu briefing:\n\n` +
+    `Olá, Rodrigo! Preenchi o formulário de orçamento no seu site.\n\n` +
     `*Tipo de projeto:* ${servico}\n` +
     `*Projeto:* ${d.nomeProjeto || 'Sem nome ainda'}\n` +
     `*Descrição:* ${d.descricao}\n` +
@@ -204,8 +216,10 @@ function gerarMensagemWA(d: FormData): string {
     `\n*Prazo:* ${prazo}\n` +
     `*Investimento:* ${invest}\n\n` +
     `*Nome:* ${d.nome}\n` +
-    `*E-mail:* ${d.email}\n` +
-    `*(PDF com briefing completo em anexo)*`
+    `*E-mail:* ${d.email}\n\n` +
+    (pdfUrl
+      ? `📄 *Briefing completo (PDF):* ${pdfUrl}`
+      : `*(briefing completo enviado pelo formulário)*`)
   )
 }
 
@@ -463,6 +477,7 @@ export function OrcamentoModal({ onClose }: Props) {
   const [direction, setDirection] = useState(1)
   const [data, setData] = useState<FormData>(initial)
   const [submitted, setSubmitted] = useState(false)
+  const [sending, setSending] = useState(false)
 
   const set = useCallback((k: keyof FormData, v: string) => {
     setData(prev => ({ ...prev, [k]: v }))
@@ -488,15 +503,17 @@ export function OrcamentoModal({ onClose }: Props) {
     if (step > 0) { setDirection(-1); setStep(s => s - 1) }
   }
 
-  const handleSubmit = () => {
-    // Generate and download PDF
+  const handleSubmit = async () => {
+    setSending(true)
     const doc = gerarPDF(data)
-    doc.save(`briefing-${data.nome.replace(/\s+/g, '-').toLowerCase() || 'projeto'}.pdf`)
+    const filename = `briefing-${data.nome.replace(/\s+/g, '-').toLowerCase() || 'projeto'}.pdf`
+    const blob = doc.output('blob')
 
-    // Open WhatsApp
-    const msg = gerarMensagemWA(data)
+    const pdfUrl = await uploadPDF(blob, filename)
+    const msg = gerarMensagemWA(data, pdfUrl)
     window.open(`https://wa.me/5588998427392?text=${msg}`, '_blank')
 
+    setSending(false)
     setSubmitted(true)
   }
 
@@ -579,7 +596,7 @@ export function OrcamentoModal({ onClose }: Props) {
                 </div>
                 <h2 className="text-xl font-bold text-ink">Briefing enviado com sucesso!</h2>
                 <p className="max-w-xs text-sm text-muted">
-                  O PDF foi baixado no seu dispositivo. O WhatsApp abriu com seu briefing. Entrarei em contato em breve.
+                  Seu briefing foi enviado pelo WhatsApp com o link do PDF. Entrarei em contato em breve.
                 </p>
                 <button
                   type="button"
@@ -630,10 +647,17 @@ export function OrcamentoModal({ onClose }: Props) {
               <button
                 type="button"
                 onClick={handleSubmit}
-                disabled={!canAdvance(step, data)}
+                disabled={!canAdvance(step, data) || sending}
                 className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-2.5 text-sm font-medium text-white transition-all duration-200 hover:shadow-[0_8px_20px_-6px_rgb(var(--c-accent)/0.55)] active:scale-[0.98] disabled:opacity-40 disabled:pointer-events-none"
               >
-                <Send size={15} /> Enviar briefing
+                {sending ? (
+                  <>
+                    <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+                    Enviando...
+                  </>
+                ) : (
+                  <><Send size={15} /> Enviar briefing</>
+                )}
               </button>
             )}
           </div>

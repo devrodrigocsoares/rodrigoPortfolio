@@ -7,7 +7,7 @@ import { TechStack } from '@/components/sections/TechStack'
 import { RecentWork } from '@/components/sections/RecentWork'
 import { Projects } from '@/components/sections/Projects'
 
-export function Home() {
+export function Home({ onOrcamento }: { onOrcamento?: () => void }) {
   return (
     <div className="flex min-h-screen flex-col">
       <a
@@ -18,10 +18,10 @@ export function Home() {
         Skip to content
       </a>
 
-      <Header />
+      <Header onOrcamento={onOrcamento} />
 
       <main id="main-content" className="flex-1">
-        <Hero />
+        <Hero onOrcamento={onOrcamento} />
         <About />
         <Services />
         <TechStack />

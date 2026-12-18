@@ -10,7 +10,7 @@ import simboloClaroUrl from '@/assets/logos/simbolo-mono-claro.svg'
 import horizontalEscuroUrl from '@/assets/logos/horizontal-mono-escuro.svg'
 import horizontalClaroUrl from '@/assets/logos/horizontal-mono-claro.svg'
 
-export function Header() {
+export function Header({ onOrcamento }: { onOrcamento?: () => void }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const [activeSection, setActiveSection] = useState<string>('#top')
@@ -147,12 +147,13 @@ export function Header() {
         <div className="hidden items-center gap-4 md:flex">
           <ThemeToggle />
 
-          <a
-            href="#contact"
+          <button
+            type="button"
+            onClick={onOrcamento}
             className="rounded-xl bg-accent px-6 py-2.5 font-medium text-white transition-[box-shadow,transform] duration-200 hover:shadow-[0_10px_24px_-8px_rgb(var(--c-accent)/0.55)] active:scale-[0.98]"
           >
-            Vamos conversar
-          </a>
+            Solicitar orçamento
+          </button>
         </div>
 
         {/* Mobile Menu Toggle */}
@@ -228,13 +229,13 @@ export function Header() {
               })}
 
               <li className="pt-2">
-                <a
-                  href="#contact"
-                  onClick={() => setIsMenuOpen(false)}
+                <button
+                  type="button"
+                  onClick={() => { setIsMenuOpen(false); onOrcamento?.() }}
                   className="btn btn-solid w-full justify-center"
                 >
-                  Vamos conversar
-                </a>
+                  Solicitar orçamento
+                </button>
               </li>
             </ul>
           </motion.div>

@@ -12,7 +12,7 @@ const longest = (words: string[]) => words.reduce((a, b) => (b.length > a.length
 const longestDev = longest(heroDev)
 const longestSkill = longest(heroSkills)
 
-export function Hero() {
+export function Hero({ onOrcamento }: { onOrcamento?: () => void }) {
   const prefersReducedMotion = usePrefersReducedMotion()
   const { text } = useTypewriter(heroSkills,  { disabled: prefersReducedMotion })
   const { textDev } = useTypewriter(heroDev,  { disabled: prefersReducedMotion })
@@ -108,12 +108,13 @@ export function Hero() {
           variants={revealUp}
           className="mt-8 flex flex-wrap gap-4"
         >
-          <a
-            href="#contact"
+          <button
+            type="button"
+            onClick={onOrcamento}
             className="rounded-xl bg-accent px-6 py-3 font-medium text-white transition-[box-shadow,transform] duration-200 hover:shadow-[0_10px_24px_-8px_rgb(var(--c-accent)/0.55)] active:scale-[0.98]"
           >
-            Vamos conversar
-          </a>
+            Solicitar orçamento
+          </button>
           <a
             href="#projects"
             className="rounded-xl border border-line px-6 py-3 font-medium text-ink transition-colors duration-200 hover:border-accent/50 hover:text-accent"

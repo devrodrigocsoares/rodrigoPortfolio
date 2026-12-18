@@ -220,7 +220,7 @@ function Card({ o, token, onUpdate }: { o: Orcamento; token: string; onUpdate: (
 function Login({ onLogin }: { onLogin: (token: string) => void }) {
   const [password, setPassword] = useState('')
   const [show, setShow] = useState(false)
-  const [error, setError] = useState(false)
+  const [error, setError] = useState('')
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -230,9 +230,12 @@ function Login({ onLogin }: { onLogin: (token: string) => void }) {
     if (res.ok) {
       sessionStorage.setItem('admin_token', password)
       onLogin(password)
+    } else if (res.status === 401) {
+      setError('Senha incorreta')
+      setTimeout(() => setError(''), 3000)
     } else {
-      setError(true)
-      setTimeout(() => setError(false), 2000)
+      const json = await res.json().catch(() => ({})) as { error?: string }
+      setError(`Erro do servidor: ${json.error ?? res.status}`)
     }
   }
 
@@ -268,7 +271,7 @@ function Login({ onLogin }: { onLogin: (token: string) => void }) {
             {show ? 'ocultar' : 'mostrar'}
           </button>
         </div>
-        {error && <p className="text-xs text-red-400">Senha incorreta</p>}
+        {error && <p className="text-xs text-red-400">{error}</p>}
         <button
           type="submit"
           className="w-full rounded-xl bg-blue-600 py-3 text-sm font-medium text-white transition-all hover:bg-blue-500 active:scale-[0.98]"

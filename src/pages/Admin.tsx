@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   LogOut, RefreshCw, Eye, EyeOff, X, ChevronRight,
-  Inbox, Zap, CheckCircle, Circle, Moon, Sun,
+  Inbox, Zap, CheckCircle, Circle, Moon, Sun, Trash2,
 } from 'lucide-react'
 
 // ─── Types ───────────────────────────────────────────────────────────────────
@@ -88,6 +88,8 @@ function DetailModal({ o, token, onClose, onUpdate }: {
 }) {
   const [status, setStatus] = useState(o.status)
   const [saving, setSaving] = useState(false)
+  const [confirmDelete, setConfirmDelete] = useState(false)
+  const [deleting, setDeleting] = useState(false)
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
@@ -103,6 +105,18 @@ function DetailModal({ o, token, onClose, onUpdate }: {
       body: JSON.stringify({ id: o.id, status: next }),
     })
     setSaving(false); onUpdate()
+  }
+
+  const handleDelete = async () => {
+    setDeleting(true)
+    await fetch('/api/orcamentos', {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ id: o.id }),
+    })
+    setDeleting(false)
+    onUpdate()
+    onClose()
   }
 
   const Field = ({ label, value }: { label: string; value?: string | boolean | null }) => {
@@ -153,11 +167,32 @@ function DetailModal({ o, token, onClose, onUpdate }: {
               <p className="text-xs text-muted">{formatDate(o.created_at)} · {SERVICO_LABEL[o.tipo_servico] ?? o.tipo_servico}</p>
             </div>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
             <Badge status={status} />
-            <button onClick={onClose} className="rounded-lg p-2 text-muted transition-colors hover:bg-surface hover:text-ink">
-              <X size={16} />
-            </button>
+            <div className="ml-2 flex items-center gap-1">
+              {confirmDelete ? (
+                <>
+                  <span className="text-xs text-muted mr-1">Confirmar exclusao?</span>
+                  <button onClick={handleDelete} disabled={deleting}
+                    className="rounded-lg px-3 py-1.5 text-xs font-medium text-white bg-red-500 hover:bg-red-600 transition-colors disabled:opacity-50">
+                    {deleting ? 'Excluindo...' : 'Excluir'}
+                  </button>
+                  <button onClick={() => setConfirmDelete(false)}
+                    className="rounded-lg px-3 py-1.5 text-xs font-medium text-muted hover:text-ink transition-colors">
+                    Cancelar
+                  </button>
+                </>
+              ) : (
+                <button onClick={() => setConfirmDelete(true)}
+                  className="rounded-lg p-2 text-muted transition-colors hover:bg-red-50 hover:text-red-500 dark:hover:bg-red-500/10"
+                  title="Excluir orçamento">
+                  <Trash2 size={15} />
+                </button>
+              )}
+              <button onClick={onClose} className="rounded-lg p-2 text-muted transition-colors hover:bg-surface hover:text-ink">
+                <X size={16} />
+              </button>
+            </div>
           </div>
         </div>
 

@@ -85,17 +85,16 @@ const STEPS = [
 
 // ─── Submit ───────────────────────────────────────────────────────────────────
 
-async function submeterOrcamento(d: FormData): Promise<string | null> {
+async function submeterOrcamento(d: FormData): Promise<boolean> {
   try {
     const res = await fetch('/api/orcamento', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(d),
     })
-    const json = await res.json() as { ok?: boolean; whatsappUrl?: string }
-    return json.whatsappUrl ?? null
+    return res.ok
   } catch {
-    return null
+    return false
   }
 }
 
@@ -381,8 +380,7 @@ export function OrcamentoModal({ onClose }: Props) {
 
   const handleSubmit = async () => {
     setSending(true)
-    const whatsappUrl = await submeterOrcamento(data)
-    if (whatsappUrl) window.open(whatsappUrl, '_blank')
+    await submeterOrcamento(data)
     setSending(false)
     setSubmitted(true)
   }
@@ -466,7 +464,7 @@ export function OrcamentoModal({ onClose }: Props) {
                 </div>
                 <h2 className="text-xl font-bold text-ink">Briefing enviado com sucesso!</h2>
                 <p className="max-w-xs text-sm text-muted">
-                  Seu briefing foi salvo e uma notificação foi enviada pelo WhatsApp. Entrarei em contato em breve.
+                  Briefing recebido. Entrarei em contato em breve com uma proposta personalizada.
                 </p>
                 <button
                   type="button"

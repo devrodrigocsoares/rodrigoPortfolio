@@ -1,7 +1,6 @@
 import { useState, useEffect, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, ChevronRight, ChevronLeft, Check, Send } from 'lucide-react'
-import { jsPDF } from 'jspdf'
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -84,143 +83,20 @@ const STEPS = [
   'Seus dados',
 ]
 
-// ─── PDF generation ──────────────────────────────────────────────────────────
+// ─── Submit ───────────────────────────────────────────────────────────────────
 
-function gerarPDF(d: FormData): jsPDF {
-  const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' })
-  const navy = [11, 14, 26] as [number, number, number]
-  const accent = [47, 111, 237] as [number, number, number]
-  const muted = [91, 96, 114] as [number, number, number]
-  const W = 210
-  let y = 0
-
-  // Header band
-  doc.setFillColor(...navy)
-  doc.rect(0, 0, W, 42, 'F')
-  doc.setTextColor(255, 255, 255)
-  doc.setFontSize(20)
-  doc.setFont('helvetica', 'bold')
-  doc.text('Briefing de Projeto', 14, 18)
-  doc.setFontSize(10)
-  doc.setFont('helvetica', 'normal')
-  doc.setTextColor(156, 162, 184)
-  doc.text('rodrigosoares.dev.br', 14, 28)
-  doc.setTextColor(90, 148, 255)
-  const dataStr = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' })
-  doc.text(dataStr, 14, 36)
-
-  y = 54
-
-  const section = (title: string) => {
-    doc.setFillColor(...accent)
-    doc.rect(14, y - 4, 3, 7, 'F')
-    doc.setTextColor(...navy)
-    doc.setFontSize(12)
-    doc.setFont('helvetica', 'bold')
-    doc.text(title, 20, y)
-    y += 8
-  }
-
-  const row = (label: string, value: string) => {
-    if (!value) return
-    doc.setTextColor(...muted)
-    doc.setFontSize(9)
-    doc.setFont('helvetica', 'normal')
-    doc.text(label, 20, y)
-    doc.setTextColor(...navy)
-    doc.setFontSize(10)
-    doc.setFont('helvetica', 'bold')
-    const lines = doc.splitTextToSize(value, 160)
-    doc.text(lines, 20, y + 5)
-    y += 5 + lines.length * 5 + 4
-  }
-
-  const divider = () => {
-    doc.setDrawColor(231, 232, 238)
-    doc.setLineWidth(0.3)
-    doc.line(14, y, W - 14, y)
-    y += 8
-  }
-
-  // 1. Identificação
-  section('Identificação do Cliente')
-  row('Nome', d.nome)
-  row('WhatsApp', d.whatsapp)
-  row('E-mail', d.email)
-  row('Como conheceu', d.comoConheceu)
-  divider()
-
-  // 2. Projeto
-  section('Sobre o Projeto')
-  row('Tipo de serviço', SERVICOS.find(s => s.id === d.tipoServico)?.label ?? d.tipoServico)
-  row('Nome do projeto', d.nomeProjeto || 'Não informado')
-  row('Descrição', d.descricao)
-  row('Problema / objetivo', d.problema)
-  divider()
-
-  // 3. Requisitos
-  section('Requisitos Técnicos')
-  row('Login / cadastro de usuários', d.temLogin === 'sim' ? 'Sim' : 'Não')
-  row('Pagamento online', d.temPagamento === 'sim' ? 'Sim' : 'Não')
-  row('Painel administrativo', d.temPainel === 'sim' ? 'Sim' : 'Não')
-  row('Referência visual', d.referencia || 'Não informada')
-  row('Integração com sistemas', d.integracao === 'sim' ? `Sim — ${d.integracaoDetalhe}` : 'Não')
-  divider()
-
-  // 4. Prazo e investimento
-  section('Prazo e Investimento')
-  row('Prazo desejado', PRAZO_OPTS.find(p => p.id === d.prazo)?.label ?? d.prazo)
-  row('Faixa de investimento', INVEST_OPTS.find(i => i.id === d.investimento)?.label ?? d.investimento)
-
-  // Footer
-  doc.setFillColor(...navy)
-  doc.rect(0, 285, W, 12, 'F')
-  doc.setTextColor(90, 148, 255)
-  doc.setFontSize(8)
-  doc.setFont('helvetica', 'normal')
-  doc.text('Gerado em rodrigosoares.dev.br', 14, 292)
-
-  return doc
-}
-
-// ─── Upload PDF and open WhatsApp ─────────────────────────────────────────────
-
-async function uploadPDF(blob: Blob, filename: string): Promise<string | null> {
+async function submeterOrcamento(d: FormData): Promise<string | null> {
   try {
-    const form = new FormData()
-    form.append('file', blob, filename)
-    const res = await fetch('/api/upload-pdf', { method: 'POST', body: form })
-    const json = await res.json() as { link?: string }
-    return json.link ?? null
+    const res = await fetch('/api/orcamento', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(d),
+    })
+    const json = await res.json() as { ok?: boolean; whatsappUrl?: string }
+    return json.whatsappUrl ?? null
   } catch {
     return null
   }
-}
-
-function gerarMensagemWA(d: FormData, pdfUrl: string | null): string {
-  const servico = SERVICOS.find(s => s.id === d.tipoServico)?.label ?? d.tipoServico
-  const prazo = PRAZO_OPTS.find(p => p.id === d.prazo)?.label ?? d.prazo
-  const invest = INVEST_OPTS.find(i => i.id === d.investimento)?.label ?? d.investimento
-
-  return encodeURIComponent(
-    `Olá, Rodrigo! Preenchi o formulário de orçamento no seu site.\n\n` +
-    `*Tipo de projeto:* ${servico}\n` +
-    `*Projeto:* ${d.nomeProjeto || 'Sem nome ainda'}\n` +
-    `*Descrição:* ${d.descricao}\n` +
-    `*Objetivo:* ${d.problema}\n\n` +
-    `*Login/cadastro:* ${d.temLogin === 'sim' ? 'Sim' : 'Não'}\n` +
-    `*Pagamento:* ${d.temPagamento === 'sim' ? 'Sim' : 'Não'}\n` +
-    `*Painel admin:* ${d.temPainel === 'sim' ? 'Sim' : 'Não'}\n` +
-    (d.referencia ? `*Referência:* ${d.referencia}\n` : '') +
-    (d.integracao === 'sim' ? `*Integração:* ${d.integracaoDetalhe}\n` : '') +
-    `\n*Prazo:* ${prazo}\n` +
-    `*Investimento:* ${invest}\n\n` +
-    `*Nome:* ${d.nome}\n` +
-    `*E-mail:* ${d.email}\n\n` +
-    (pdfUrl
-      ? `📄 *Briefing completo (PDF):* ${pdfUrl}`
-      : `*(briefing completo enviado pelo formulário)*`)
-  )
 }
 
 // ─── Sub-components ───────────────────────────────────────────────────────────
@@ -505,14 +381,8 @@ export function OrcamentoModal({ onClose }: Props) {
 
   const handleSubmit = async () => {
     setSending(true)
-    const doc = gerarPDF(data)
-    const filename = `briefing-${data.nome.replace(/\s+/g, '-').toLowerCase() || 'projeto'}.pdf`
-    const blob = doc.output('blob')
-
-    const pdfUrl = await uploadPDF(blob, filename)
-    const msg = gerarMensagemWA(data, pdfUrl)
-    window.open(`https://wa.me/5588998427392?text=${msg}`, '_blank')
-
+    const whatsappUrl = await submeterOrcamento(data)
+    if (whatsappUrl) window.open(whatsappUrl, '_blank')
     setSending(false)
     setSubmitted(true)
   }
@@ -596,7 +466,7 @@ export function OrcamentoModal({ onClose }: Props) {
                 </div>
                 <h2 className="text-xl font-bold text-ink">Briefing enviado com sucesso!</h2>
                 <p className="max-w-xs text-sm text-muted">
-                  Seu briefing foi enviado pelo WhatsApp com o link do PDF. Entrarei em contato em breve.
+                  Seu briefing foi salvo e uma notificação foi enviada pelo WhatsApp. Entrarei em contato em breve.
                 </p>
                 <button
                   type="button"

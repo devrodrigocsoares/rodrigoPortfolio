@@ -4,13 +4,14 @@ import { ThemeProvider } from '@/context/ThemeContext'
 import { ThemeTransitionOverlay } from '@/components/ui/ThemeTransitionOverlay'
 import { OrcamentoModal } from '@/components/ui/OrcamentoModal'
 import { Home } from '@/pages/Home'
+import { Admin } from '@/pages/Admin'
 
-export const OrcamentoContext = { open: () => {} }
+const isAdmin = window.location.pathname === '/admin'
 
 function App() {
   const [orcamentoOpen, setOrcamentoOpen] = useState(false)
 
-  OrcamentoContext.open = () => setOrcamentoOpen(true)
+  if (isAdmin) return <Admin />
 
   return (
     <MotionConfig reducedMotion="user">

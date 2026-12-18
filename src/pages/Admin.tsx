@@ -211,18 +211,20 @@ function DetailModal({ o, token, onClose, onUpdate }: {
         </AnimatePresence>
 
         {/* Status bar */}
-        <div className="flex items-center gap-2 overflow-x-auto border-b border-line bg-surface px-5 py-3 sm:px-7">
-          <span className="shrink-0 text-[11px] uppercase tracking-wider text-muted mr-1">Status</span>
-          {STATUS_OPTS.map(s => (
-            <button key={s} type="button" disabled={saving} onClick={() => updateStatus(s)}
-              className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-medium capitalize ring-1 ring-inset transition-all ${
-                status === s
-                  ? (STATUS_CLS[s] ?? 'bg-accent-soft text-accent ring-accent/20')
-                  : 'text-muted ring-line hover:text-ink'
-              }`}>
-              {s}
-            </button>
-          ))}
+        <div className="border-b border-line bg-surface px-5 py-3 sm:px-7">
+          <p className="mb-2 text-[11px] uppercase tracking-wider text-muted">Status</p>
+          <div className="flex flex-wrap gap-2">
+            {STATUS_OPTS.map(s => (
+              <button key={s} type="button" disabled={saving} onClick={() => updateStatus(s)}
+                className={`rounded-full px-3 py-1.5 text-xs font-medium capitalize ring-1 ring-inset transition-all ${
+                  status === s
+                    ? (STATUS_CLS[s] ?? 'bg-accent-soft text-accent ring-accent/20')
+                    : 'text-muted ring-line hover:text-ink'
+                }`}>
+                {s}
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* Body — two columns */}

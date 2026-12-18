@@ -23,7 +23,7 @@ export function Home({ onOrcamento }: { onOrcamento?: () => void }) {
       <main id="main-content" className="flex-1">
         <Hero onOrcamento={onOrcamento} />
         <About />
-        <Services />
+        <Services onOrcamento={onOrcamento} />
         <TechStack />
         <RecentWork />
         <Projects />

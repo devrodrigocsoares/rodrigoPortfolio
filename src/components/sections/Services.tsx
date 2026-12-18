@@ -11,7 +11,7 @@ const iconMap: Record<Service['icon'], React.ElementType> = {
   server: Server,
 }
 
-export function Services() {
+export function Services({ onOrcamento }: { onOrcamento?: () => void }) {
   return (
     <section id="services" className="py-24 sm:py-28">
       <div className="container-page">
@@ -59,12 +59,13 @@ export function Services() {
           viewport={{ once: true }}
           className="mt-12 text-center"
         >
-          <a
-            href="#contact"
+          <button
+            type="button"
+            onClick={onOrcamento}
             className="inline-flex rounded-xl bg-accent px-8 py-3 font-medium text-white transition-[box-shadow,transform] duration-200 hover:shadow-[0_10px_24px_-8px_rgb(var(--c-accent)/0.55)] active:scale-[0.98]"
           >
             Solicitar orçamento
-          </a>
+          </button>
         </motion.div>
       </div>
     </section>

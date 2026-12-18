@@ -81,13 +81,19 @@ function Badge({ status }: { status: string }) {
   )
 }
 
-// ─── Detail Panel ─────────────────────────────────────────────────────────────
+// ─── Detail Modal ─────────────────────────────────────────────────────────────
 
-function DetailPanel({ o, token, onClose, onUpdate }: {
+function DetailModal({ o, token, onClose, onUpdate }: {
   o: Orcamento; token: string; onClose: () => void; onUpdate: () => void
 }) {
   const [status, setStatus] = useState(o.status)
   const [saving, setSaving] = useState(false)
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose() }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [onClose])
 
   const updateStatus = async (next: string) => {
     setSaving(true); setStatus(next)
@@ -103,71 +109,131 @@ function DetailPanel({ o, token, onClose, onUpdate }: {
     if (value === null || value === undefined || value === '') return null
     const display = typeof value === 'boolean' ? (value ? 'Sim' : 'Não') : value
     return (
-      <div className="border-b border-line py-3 last:border-0">
-        <p className="mb-0.5 text-[11px] uppercase tracking-wider text-muted">{label}</p>
-        <p className="text-sm text-ink/80">{display}</p>
+      <div>
+        <p className="mb-1 text-[11px] uppercase tracking-wider text-muted">{label}</p>
+        <p className="text-sm text-ink">{display}</p>
       </div>
     )
   }
 
-  return (
-    <motion.div
-      initial={{ x: 24, opacity: 0 }} animate={{ x: 0, opacity: 1 }} exit={{ x: 24, opacity: 0 }}
-      transition={{ duration: 0.2, ease: 'easeOut' }}
-      className="flex h-full w-[360px] shrink-0 flex-col overflow-hidden border-l border-line bg-paper"
-    >
-      {/* Header */}
-      <div className="flex items-start justify-between gap-4 border-b border-line px-5 pb-4 pt-5">
-        <div>
-          <p className="font-semibold text-ink">{o.nome}</p>
-          <p className="mt-0.5 text-xs text-muted">{formatDate(o.created_at)} · {SERVICO_LABEL[o.tipo_servico] ?? o.tipo_servico}</p>
-        </div>
-        <button onClick={onClose} className="mt-0.5 rounded-lg p-1.5 text-muted transition-colors hover:bg-surface hover:text-ink">
-          <X size={15} />
-        </button>
-      </div>
+  const Chip = ({ label, active }: { label: string; active: boolean }) => (
+    <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium ring-1 ring-inset ${
+      active ? 'bg-accent-soft text-accent ring-accent/20' : 'text-muted ring-line'
+    }`}>
+      <span className={`h-1.5 w-1.5 rounded-full ${active ? 'bg-accent' : 'bg-muted/40'}`} />
+      {label}
+    </span>
+  )
 
-      {/* Status */}
-      <div className="border-b border-line px-5 py-4">
-        <p className="mb-2 text-[11px] uppercase tracking-wider text-muted">Status</p>
-        <div className="flex flex-wrap gap-1.5">
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+      {/* Backdrop */}
+      <motion.div
+        initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+        className="absolute inset-0 bg-ink/40 backdrop-blur-sm"
+        onClick={onClose}
+      />
+
+      {/* Modal */}
+      <motion.div
+        initial={{ opacity: 0, scale: 0.96, y: 16 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.96, y: 16 }}
+        transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+        className="relative z-10 flex w-full max-w-3xl max-h-[88vh] flex-col overflow-hidden rounded-2xl border border-line bg-paper shadow-2xl"
+      >
+        {/* Header */}
+        <div className="flex items-center justify-between gap-6 border-b border-line px-7 py-5">
+          <div className="flex items-center gap-4">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-sm font-bold text-accent">
+              {o.nome.charAt(0).toUpperCase()}
+            </div>
+            <div>
+              <p className="font-semibold text-ink">{o.nome}</p>
+              <p className="text-xs text-muted">{formatDate(o.created_at)} · {SERVICO_LABEL[o.tipo_servico] ?? o.tipo_servico}</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-3">
+            <Badge status={status} />
+            <button onClick={onClose} className="rounded-lg p-2 text-muted transition-colors hover:bg-surface hover:text-ink">
+              <X size={16} />
+            </button>
+          </div>
+        </div>
+
+        {/* Status bar */}
+        <div className="flex items-center gap-2 overflow-x-auto border-b border-line bg-surface px-7 py-3">
+          <span className="shrink-0 text-[11px] uppercase tracking-wider text-muted mr-1">Status</span>
           {STATUS_OPTS.map(s => (
             <button key={s} type="button" disabled={saving} onClick={() => updateStatus(s)}
-              className={`rounded-full px-3 py-1 text-xs font-medium capitalize ring-1 ring-inset transition-all ${
+              className={`shrink-0 rounded-full px-3 py-1 text-xs font-medium capitalize ring-1 ring-inset transition-all ${
                 status === s
                   ? (STATUS_CLS[s] ?? 'bg-accent-soft text-accent ring-accent/20')
-                  : 'text-muted ring-line hover:text-ink hover:ring-line/80'
+                  : 'text-muted ring-line hover:text-ink'
               }`}>
               {s}
             </button>
           ))}
         </div>
-      </div>
 
-      {/* Content */}
-      <div className="flex-1 overflow-y-auto px-5 py-2">
-        <p className="py-3 text-[11px] uppercase tracking-wider text-muted">Contato</p>
-        <Field label="Nome" value={o.nome} />
-        <Field label="WhatsApp" value={o.whatsapp} />
-        <Field label="E-mail" value={o.email} />
-        <Field label="Como conheceu" value={o.como_conheceu} />
-        <p className="pb-3 pt-5 text-[11px] uppercase tracking-wider text-muted">Projeto</p>
-        <Field label="Tipo" value={SERVICO_LABEL[o.tipo_servico] ?? o.tipo_servico} />
-        <Field label="Nome do projeto" value={o.nome_projeto} />
-        <Field label="Descrição" value={o.descricao} />
-        <Field label="Objetivo" value={o.problema} />
-        <p className="pb-3 pt-5 text-[11px] uppercase tracking-wider text-muted">Requisitos</p>
-        <Field label="Login / cadastro" value={o.tem_login} />
-        <Field label="Pagamento online" value={o.tem_pagamento} />
-        <Field label="Painel admin" value={o.tem_painel} />
-        <Field label="Referência visual" value={o.referencia} />
-        <Field label="Integração" value={o.integracao ? `Sim — ${o.integracao_detalhe ?? ''}` : 'Não'} />
-        <p className="pb-3 pt-5 text-[11px] uppercase tracking-wider text-muted">Prazo e valor</p>
-        <Field label="Prazo" value={PRAZO_LABEL[o.prazo] ?? o.prazo} />
-        <Field label="Investimento" value={INVEST_LABEL[o.investimento] ?? o.investimento} />
-      </div>
+        {/* Body — two columns */}
+        <div className="flex-1 overflow-y-auto">
+          <div className="grid grid-cols-1 gap-0 md:grid-cols-2">
 
-    </motion.div>
+            {/* Left: contato + prazo/valor */}
+            <div className="border-b border-line p-7 md:border-b-0 md:border-r space-y-6">
+              <div>
+                <p className="mb-4 text-[11px] uppercase tracking-wider text-muted">Contato</p>
+                <div className="space-y-4">
+                  <Field label="Nome" value={o.nome} />
+                  <Field label="WhatsApp" value={o.whatsapp} />
+                  {o.email && <Field label="E-mail" value={o.email} />}
+                  {o.como_conheceu && <Field label="Como conheceu" value={o.como_conheceu} />}
+                </div>
+              </div>
+
+              <div className="border-t border-line pt-6">
+                <p className="mb-4 text-[11px] uppercase tracking-wider text-muted">Prazo e investimento</p>
+                <div className="space-y-4">
+                  <Field label="Prazo desejado" value={PRAZO_LABEL[o.prazo] ?? o.prazo} />
+                  <Field label="Faixa de investimento" value={INVEST_LABEL[o.investimento] ?? o.investimento} />
+                </div>
+              </div>
+
+              <div className="border-t border-line pt-6">
+                <p className="mb-3 text-[11px] uppercase tracking-wider text-muted">Requisitos</p>
+                <div className="flex flex-wrap gap-2">
+                  <Chip label="Login / cadastro" active={o.tem_login} />
+                  <Chip label="Pagamento online" active={o.tem_pagamento} />
+                  <Chip label="Painel admin" active={o.tem_painel} />
+                  <Chip label="Integração" active={o.integracao} />
+                </div>
+                {o.integracao && o.integracao_detalhe && (
+                  <p className="mt-3 text-xs text-muted">Sistema: {o.integracao_detalhe}</p>
+                )}
+                {o.referencia && (
+                  <p className="mt-3 text-xs text-muted">Referencia visual: {o.referencia}</p>
+                )}
+              </div>
+            </div>
+
+            {/* Right: projeto */}
+            <div className="p-7 space-y-5">
+              <p className="text-[11px] uppercase tracking-wider text-muted">Projeto</p>
+              {o.nome_projeto && <Field label="Nome do projeto" value={o.nome_projeto} />}
+              <div>
+                <p className="mb-1 text-[11px] uppercase tracking-wider text-muted">Descricao</p>
+                <p className="text-sm text-ink leading-relaxed">{o.descricao}</p>
+              </div>
+              <div>
+                <p className="mb-1 text-[11px] uppercase tracking-wider text-muted">Objetivo / problema a resolver</p>
+                <p className="text-sm text-ink leading-relaxed">{o.problema}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </motion.div>
+    </div>
   )
 }
 
@@ -370,7 +436,7 @@ export function Admin() {
 
       {/* Body */}
       <div className="flex flex-1 overflow-hidden">
-        <div className="flex flex-1 flex-col overflow-hidden">
+        <div className="flex flex-1 flex-col overflow-hidden relative">
 
           {/* Filters */}
           <div className="flex shrink-0 items-center gap-1 overflow-x-auto border-b border-line bg-paper px-6 py-2">
@@ -421,14 +487,15 @@ export function Admin() {
           </div>
         </div>
 
-        {/* Detail panel */}
-        <AnimatePresence>
-          {selected && (
-            <DetailPanel key={selected.id} o={selected} token={token}
-              onClose={() => setSelected(null)} onUpdate={() => load(token)} />
-          )}
-        </AnimatePresence>
       </div>
+
+      {/* Detail modal */}
+      <AnimatePresence>
+        {selected && (
+          <DetailModal key={selected.id} o={selected} token={token}
+            onClose={() => setSelected(null)} onUpdate={() => load(token)} />
+        )}
+      </AnimatePresence>
     </div>
   )
 }

@@ -189,9 +189,9 @@ async function uploadPDF(blob: Blob, filename: string): Promise<string | null> {
   try {
     const form = new FormData()
     form.append('file', blob, filename)
-    const res = await fetch('https://file.io?expires=14d', { method: 'POST', body: form })
-    const json = await res.json()
-    return json.success ? json.link : null
+    const res = await fetch('/api/upload-pdf', { method: 'POST', body: form })
+    const json = await res.json() as { link?: string }
+    return json.link ?? null
   } catch {
     return null
   }

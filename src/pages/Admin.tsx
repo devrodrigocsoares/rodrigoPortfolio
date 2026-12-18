@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   LogOut, RefreshCw, Eye, EyeOff, X, ChevronRight,
-  Inbox, Zap, CheckCircle, ArrowUpRight, Circle, Moon, Sun,
+  Inbox, Zap, CheckCircle, Circle, Moon, Sun,
 } from 'lucide-react'
 
 // ─── Types ───────────────────────────────────────────────────────────────────
@@ -167,13 +167,6 @@ function DetailPanel({ o, token, onClose, onUpdate }: {
         <Field label="Investimento" value={INVEST_LABEL[o.investimento] ?? o.investimento} />
       </div>
 
-      {/* Action */}
-      <div className="border-t border-line px-5 py-4">
-        <a href={`https://wa.me/${o.whatsapp.replace(/\D/g, '')}`} target="_blank" rel="noreferrer"
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-medium text-white transition-all hover:shadow-[0_8px_20px_-6px_rgb(var(--c-accent)/0.5)] active:scale-[0.98]">
-          Abrir WhatsApp <ArrowUpRight size={14} />
-        </a>
-      </div>
     </motion.div>
   )
 }

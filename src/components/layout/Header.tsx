@@ -14,12 +14,17 @@ export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const [activeSection, setActiveSection] = useState<string>('#top')
+  const [scrollProgress, setScrollProgress] = useState(0)
   const { theme } = useTheme()
   const simboloUrl = theme === 'dark' ? simboloClaroUrl : simboloCorUrl
   const horizontalUrl = theme === 'dark' ? horizontalClaroUrl : horizontalEscuroUrl
 
   useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 8)
+    const onScroll = () => {
+      setIsScrolled(window.scrollY > 8)
+      const total = document.documentElement.scrollHeight - window.innerHeight
+      setScrollProgress(total > 0 ? (window.scrollY / total) * 100 : 0)
+    }
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -179,6 +184,13 @@ export function Header() {
           </motion.button>
         </div>
       </nav>
+
+      {/* Scroll progress bar */}
+      <div
+        aria-hidden="true"
+        className="absolute bottom-0 left-0 h-[2px] bg-gradient-to-r from-accent to-accent-dim transition-[width] duration-100 ease-out"
+        style={{ width: `${scrollProgress}%` }}
+      />
 
       {/* Mobile Menu */}
       <AnimatePresence>

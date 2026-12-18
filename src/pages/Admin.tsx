@@ -140,7 +140,7 @@ function DetailModal({ o, token, onClose, onUpdate }: {
   )
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:p-4">
       {/* Backdrop */}
       <motion.div
         initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
@@ -148,60 +148,74 @@ function DetailModal({ o, token, onClose, onUpdate }: {
         onClick={onClose}
       />
 
-      {/* Modal */}
+      {/* Modal — drawer on mobile, centered on sm+ */}
       <motion.div
-        initial={{ opacity: 0, scale: 0.96, y: 16 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.96, y: 16 }}
-        transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-        className="relative z-10 flex w-full max-w-3xl max-h-[88vh] flex-col overflow-hidden rounded-2xl border border-line bg-paper shadow-2xl"
+        initial={{ opacity: 0, y: 40 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: 40 }}
+        transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+        className="relative z-10 flex w-full max-h-[92vh] flex-col overflow-hidden rounded-t-2xl border border-line bg-paper shadow-2xl sm:max-w-3xl sm:rounded-2xl sm:max-h-[88vh]"
       >
+        {/* Drag handle (mobile only) */}
+        <div className="flex justify-center pt-3 pb-1 sm:hidden">
+          <div className="h-1 w-10 rounded-full bg-line" />
+        </div>
+
         {/* Header */}
-        <div className="flex items-center justify-between gap-6 border-b border-line px-7 py-5">
-          <div className="flex items-center gap-4">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-sm font-bold text-accent">
+        <div className="flex items-center justify-between gap-3 border-b border-line px-5 py-4 sm:px-7 sm:py-5">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-sm font-bold text-accent">
               {o.nome.charAt(0).toUpperCase()}
             </div>
-            <div>
-              <p className="font-semibold text-ink">{o.nome}</p>
+            <div className="min-w-0">
+              <p className="truncate font-semibold text-ink">{o.nome}</p>
               <p className="text-xs text-muted">{formatDate(o.created_at)} · {SERVICO_LABEL[o.tipo_servico] ?? o.tipo_servico}</p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1">
             <Badge status={status} />
-            <div className="ml-2 flex items-center gap-1">
-              {confirmDelete ? (
-                <>
-                  <span className="text-xs text-muted mr-1">Confirmar exclusao?</span>
-                  <button onClick={handleDelete} disabled={deleting}
-                    className="rounded-lg px-3 py-1.5 text-xs font-medium text-white bg-red-500 hover:bg-red-600 transition-colors disabled:opacity-50">
-                    {deleting ? 'Excluindo...' : 'Excluir'}
-                  </button>
+            <button onClick={() => setConfirmDelete(v => !v)}
+              className={`ml-1 rounded-lg p-2 transition-colors ${confirmDelete ? 'bg-red-50 text-red-500 dark:bg-red-500/10' : 'text-muted hover:bg-surface hover:text-red-500'}`}
+              title="Excluir orçamento">
+              <Trash2 size={15} />
+            </button>
+            <button onClick={onClose} className="rounded-lg p-2 text-muted transition-colors hover:bg-surface hover:text-ink">
+              <X size={16} />
+            </button>
+          </div>
+        </div>
+
+        {/* Confirm delete banner */}
+        <AnimatePresence>
+          {confirmDelete && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="overflow-hidden"
+            >
+              <div className="flex items-center justify-between gap-3 bg-red-50 px-5 py-3 dark:bg-red-500/10 sm:px-7">
+                <p className="text-sm text-red-600 dark:text-red-400">Excluir este orçamento permanentemente?</p>
+                <div className="flex shrink-0 gap-2">
                   <button onClick={() => setConfirmDelete(false)}
                     className="rounded-lg px-3 py-1.5 text-xs font-medium text-muted hover:text-ink transition-colors">
                     Cancelar
                   </button>
-                </>
-              ) : (
-                <button onClick={() => setConfirmDelete(true)}
-                  className="rounded-lg p-2 text-muted transition-colors hover:bg-red-50 hover:text-red-500 dark:hover:bg-red-500/10"
-                  title="Excluir orçamento">
-                  <Trash2 size={15} />
-                </button>
-              )}
-              <button onClick={onClose} className="rounded-lg p-2 text-muted transition-colors hover:bg-surface hover:text-ink">
-                <X size={16} />
-              </button>
-            </div>
-          </div>
-        </div>
+                  <button onClick={handleDelete} disabled={deleting}
+                    className="rounded-lg bg-red-500 px-3 py-1.5 text-xs font-medium text-white hover:bg-red-600 transition-colors disabled:opacity-50">
+                    {deleting ? 'Excluindo...' : 'Confirmar'}
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         {/* Status bar */}
-        <div className="flex items-center gap-2 overflow-x-auto border-b border-line bg-surface px-7 py-3">
+        <div className="flex items-center gap-2 overflow-x-auto border-b border-line bg-surface px-5 py-3 sm:px-7">
           <span className="shrink-0 text-[11px] uppercase tracking-wider text-muted mr-1">Status</span>
           {STATUS_OPTS.map(s => (
             <button key={s} type="button" disabled={saving} onClick={() => updateStatus(s)}
-              className={`shrink-0 rounded-full px-3 py-1 text-xs font-medium capitalize ring-1 ring-inset transition-all ${
+              className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-medium capitalize ring-1 ring-inset transition-all ${
                 status === s
                   ? (STATUS_CLS[s] ?? 'bg-accent-soft text-accent ring-accent/20')
                   : 'text-muted ring-line hover:text-ink'
@@ -213,13 +227,13 @@ function DetailModal({ o, token, onClose, onUpdate }: {
 
         {/* Body — two columns */}
         <div className="flex-1 overflow-y-auto">
-          <div className="grid grid-cols-1 gap-0 md:grid-cols-2">
+          <div className="grid grid-cols-1 md:grid-cols-2">
 
             {/* Left: contato + prazo/valor */}
-            <div className="border-b border-line p-7 md:border-b-0 md:border-r space-y-6">
+            <div className="border-b border-line p-5 md:border-b-0 md:border-r md:p-7 space-y-6">
               <div>
-                <p className="mb-4 text-[11px] uppercase tracking-wider text-muted">Contato</p>
-                <div className="space-y-4">
+                <p className="mb-3 text-[11px] uppercase tracking-wider text-muted">Contato</p>
+                <div className="grid grid-cols-2 gap-4 sm:grid-cols-1">
                   <Field label="Nome" value={o.nome} />
                   <Field label="WhatsApp" value={o.whatsapp} />
                   {o.email && <Field label="E-mail" value={o.email} />}
@@ -227,15 +241,15 @@ function DetailModal({ o, token, onClose, onUpdate }: {
                 </div>
               </div>
 
-              <div className="border-t border-line pt-6">
-                <p className="mb-4 text-[11px] uppercase tracking-wider text-muted">Prazo e investimento</p>
-                <div className="space-y-4">
+              <div className="border-t border-line pt-5">
+                <p className="mb-3 text-[11px] uppercase tracking-wider text-muted">Prazo e investimento</p>
+                <div className="grid grid-cols-2 gap-4 sm:grid-cols-1">
                   <Field label="Prazo desejado" value={PRAZO_LABEL[o.prazo] ?? o.prazo} />
                   <Field label="Faixa de investimento" value={INVEST_LABEL[o.investimento] ?? o.investimento} />
                 </div>
               </div>
 
-              <div className="border-t border-line pt-6">
+              <div className="border-t border-line pt-5">
                 <p className="mb-3 text-[11px] uppercase tracking-wider text-muted">Requisitos</p>
                 <div className="flex flex-wrap gap-2">
                   <Chip label="Login / cadastro" active={o.tem_login} />
@@ -253,7 +267,7 @@ function DetailModal({ o, token, onClose, onUpdate }: {
             </div>
 
             {/* Right: projeto */}
-            <div className="p-7 space-y-5">
+            <div className="p-5 md:p-7 space-y-5">
               <p className="text-[11px] uppercase tracking-wider text-muted">Projeto</p>
               {o.nome_projeto && <Field label="Nome do projeto" value={o.nome_projeto} />}
               <div>
@@ -446,23 +460,27 @@ export function Admin() {
             {dark ? <Sun size={15} /> : <Moon size={15} />}
           </button>
           <button onClick={() => load(token)} disabled={loading}
-            className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs text-muted transition-colors hover:bg-surface hover:text-ink disabled:opacity-40">
-            <RefreshCw size={12} className={loading ? 'animate-spin' : ''} /> Atualizar
+            className="inline-flex items-center gap-1.5 rounded-lg p-2 text-muted transition-colors hover:bg-surface hover:text-ink disabled:opacity-40 sm:px-3 sm:py-1.5"
+            title="Atualizar">
+            <RefreshCw size={14} className={loading ? 'animate-spin' : ''} />
+            <span className="hidden sm:inline text-xs">Atualizar</span>
           </button>
           <button onClick={logout}
-            className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs text-muted transition-colors hover:bg-surface hover:text-red-500">
-            <LogOut size={12} /> Sair
+            className="inline-flex items-center gap-1.5 rounded-lg p-2 text-muted transition-colors hover:bg-surface hover:text-red-500 sm:px-3 sm:py-1.5"
+            title="Sair">
+            <LogOut size={14} />
+            <span className="hidden sm:inline text-xs">Sair</span>
           </button>
         </div>
       </header>
 
       {/* Stats */}
-      <div className="flex shrink-0 items-center gap-px border-b border-line bg-paper px-6">
-        {STATS.map(({ label, value, icon: Icon, color }) => (
-          <div key={label} className="flex items-center gap-3 py-4 pr-8">
-            <Icon size={15} className={color} />
+      <div className="grid grid-cols-2 shrink-0 border-b border-line bg-paper sm:flex sm:items-center">
+        {STATS.map(({ label, value, icon: Icon, color }, i) => (
+          <div key={label} className={`flex items-center gap-3 px-5 py-3.5 sm:py-4 sm:pr-8 sm:pl-6 ${i % 2 === 0 ? 'border-r border-line sm:border-r-0' : ''} ${i < 2 ? 'border-b border-line sm:border-b-0' : ''}`}>
+            <Icon size={15} className={`shrink-0 ${color}`} />
             <div>
-              <p className="text-xl font-semibold leading-none text-ink">{value}</p>
+              <p className="text-lg font-semibold leading-none text-ink sm:text-xl">{value}</p>
               <p className="mt-0.5 text-[11px] text-muted">{label}</p>
             </div>
           </div>

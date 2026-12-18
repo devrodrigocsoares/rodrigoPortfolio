@@ -188,7 +188,7 @@ export function Header() {
       {/* Scroll progress bar */}
       <div
         aria-hidden="true"
-        className="absolute bottom-0 left-0 h-[2px] bg-gradient-to-r from-accent to-accent-dim transition-[width] duration-100 ease-out"
+        className="absolute top-0 left-0 h-[2px] bg-gradient-to-r from-accent to-accent-dim transition-[width] duration-100 ease-out"
         style={{ width: `${scrollProgress}%` }}
       />
 
